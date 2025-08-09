@@ -3,7 +3,7 @@ import json
 
 
 # Webhook URL (Slackで発行したもの)
-WEBHOOK_URL = "https://hooks.slack.com/services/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"
+WEBHOOK_URL = os.getenv("SLACK_WEBHOOK_URL")
 
 def send_slack_message(text):
     payload = {"text": text}
@@ -14,4 +14,4 @@ def send_slack_message(text):
 
 
 if __name__ == "__main__":
-    send_slack_message("Hello from Python! 🤩")
+    send_slack_message("毎朝の定期実行です。 🤩")
